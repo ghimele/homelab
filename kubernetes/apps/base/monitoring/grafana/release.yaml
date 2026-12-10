@@ -145,7 +145,7 @@ spec:
               value: prometheus
         immich-library:
           # renovate: datasource=github-releases depName=moonD4rk/immich-exporter
-          url: https://raw.githubusercontent.com/moonD4rk/immich-exporter/v1.5.0/grafana/dashboard.json
+          url: https://raw.githubusercontent.com/moonD4rk/immich-exporter/v1.5.1/grafana/dashboard.json
           datasource:
             - name: DS_PROMETHEUS
               value: prometheus
