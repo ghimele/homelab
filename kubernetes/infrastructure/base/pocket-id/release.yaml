@@ -33,12 +33,32 @@ spec:
               tag: v3.2.0
             env:
               TZ: ${TIMEZONE}
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
             resources:
               requests:
                 cpu: 10m
                 memory: 256Mi
               limits:
                 memory: 512Mi
+
+    # Pocket ID v3 runs as 65532:65532 and no longer chowns its data folder;
+    # fsGroup makes the kubelet re-own existing volumes written by v2.
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+
+    persistence:
+      # v3 cache (GeoLite DB, default avatars, upgrade tool); no backup needed
+      cache:
+        type: emptyDir
+        globalMounts:
+          - path: /app/cache
 
     service:
       app:
