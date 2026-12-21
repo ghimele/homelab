@@ -123,7 +123,7 @@ metadata:
   namespace: cnpg-db
 spec:
   instances: 1
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.5   # same image as postgres-cluster
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.11-1.1.1   # same image as postgres-cluster
   enableSuperuserAccess: true
   affinity:
     nodeSelector:
