@@ -207,7 +207,7 @@ metadata:
   namespace: cnpg-db
 spec:
   instances: 1
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.5   # same major version and extensions as the source
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.11-1.1.1   # same major version and extensions as the source
   # local-path: Longhorn has no room for a second copy of the cluster, and local-path does not enforce sizes
   storage: { storageClass: local-path, size: 10Gi }
   walStorage: { storageClass: local-path, size: 10Gi }
