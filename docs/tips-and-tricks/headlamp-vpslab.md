@@ -54,6 +54,9 @@ The vpslab RBAC and API-proxy configuration are in `ghimele/vpslab` under `kuber
 
 ## Troubleshooting
 
+- No cluster is listed at all and the `headlamp` container logs `config.headlamp-lock: read-only file system`: the generated kubeconfig is inside Headlamp's managed directory.
+  Since v0.47.0, `~/.config/Headlamp/kubeconfigs` is Headlamp-managed state that must be writable and must not hold an administrator kubeconfig.
+  The init container therefore writes to `/home/headlamp/.kube/config`, Headlamp's default path, which is mounted read-only into the `headlamp` container.
 - `VPS-LAB` is not listed in Headlamp: check the `headlamp` container logs for `error in context VPS-LAB`. Headlamp drops contexts that have no user, and skips the context entirely if `TAILSCALE_VPSLAB_API_FQDN` is empty.
 - `VPS-LAB` is listed but every resource is Forbidden for `User "<proxy>.<tailnet>.ts.net"` with no `headlamp-vpslab-ro` group: the grant does not match. Its `dst` must be the tag the operator device actually has. `OPERATOR_INITIAL_TAGS` only applies when a device is first registered, so changing `defaultTags` later does not retag an existing operator.
 - The first request can fail with `TLS handshake timeout` while the proxy obtains its certificate. Retry after a minute.

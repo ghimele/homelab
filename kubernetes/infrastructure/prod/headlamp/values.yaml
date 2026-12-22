@@ -55,8 +55,10 @@ spec:
                 fieldPath: status.hostIP
           - name: KUBERNETES_SERVICE_PORT
             value: "6443"
+          # Headlamp's default kubeconfig path. Keep it out of ~/.config/Headlamp/kubeconfigs: since v0.47.0 that
+          # directory is Headlamp-managed state and must stay writable, and a kubeconfig placed there is rejected.
           - name: KUBECONFIG
-            value: /home/headlamp/.config/Headlamp/kubeconfigs/config
+            value: /home/headlamp/.kube/config
         image: alpine/kubectl:1.38.0
         securityContext:
           capabilities:
@@ -68,7 +70,7 @@ spec:
           runAsNonRoot: true
           runAsUser: 100
         volumeMounts:
-          - mountPath: /home/headlamp/.config/Headlamp/kubeconfigs
+          - mountPath: /home/headlamp/.kube
             name: kubeconfig
             readOnly: false
 
@@ -80,7 +82,7 @@ spec:
     podLabels:
       headlamp.vpslab-api-client: "true"
     volumeMounts:
-      - mountPath: "/home/headlamp/.config/Headlamp/kubeconfigs/"
+      - mountPath: "/home/headlamp/.kube/"
         name: kubeconfig
         readOnly: true
       - mountPath: "/home/headlamp/.config/Headlamp/"
