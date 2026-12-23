@@ -1,0 +1,50 @@
+---
+rule_files:
+  - /tmp/nfs-rules.yaml
+evaluation_interval: 1m
+tests:
+  - name: NFS alert requires a persistent failure and resolves on recovery
+    interval: 1m
+    input_series:
+      - series: 'gatus_results_endpoint_success{namespace="monitoring",job="gatus",key="storage_unraid-nfs"}'
+        values: '0x2 1x5'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: UnraidNFSUnavailable
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: UnraidNFSUnavailable
+        exp_alerts:
+          - exp_labels:
+              key: storage_unraid-nfs
+              namespace: nas
+              severity: critical
+            exp_annotations:
+              summary: Unraid NFS is unreachable.
+              description: Gatus has failed to connect to the Unraid NFS port for 2 minutes. Check the NFS server and network connectivity.
+      - eval_time: 3m
+        alertname: UnraidNFSUnavailable
+        exp_alerts: []
+      - eval_time: 6m
+        alertname: UnraidNFSMonitoringMissing
+        exp_alerts: []
+  - name: Missing NFS monitoring alerts separately
+    interval: 1m
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: UnraidNFSMonitoringMissing
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: UnraidNFSMonitoringMissing
+        exp_alerts:
+          - exp_labels:
+              job: gatus
+              key: storage_unraid-nfs
+              namespace: nas
+              severity: warning
+            exp_annotations:
+              summary: Unraid NFS monitoring has no data.
+              description: The Unraid NFS Gatus check has been missing for 5 minutes. Availability is unknown; check Gatus discovery and Prometheus scraping.
+      - eval_time: 5m
+        alertname: UnraidNFSUnavailable
+        exp_alerts: []

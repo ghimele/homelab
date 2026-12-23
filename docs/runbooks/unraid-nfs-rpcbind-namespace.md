@@ -21,6 +21,11 @@ and 2049 were not listening on the host, and RPC registration was refused.
 An export listed by `exportfs` or an NFS service script reporting `Started`
 does not by itself prove that NFS is serving clients.
 
+Gatus checks the NFS server's TCP port 2049 once per minute.
+`UnraidNFSUnavailable` alerts after 2 minutes of failed checks, while
+`UnraidNFSMonitoringMissing` warns if the check's metric is absent for 5 minutes.
+A successful TCP check does not verify that an export can be mounted or read.
+
 If `rpcbind` is present but host port 111 is not listening, identify the
 process before acting. Substitute its current PID; do not reuse an old PID:
 

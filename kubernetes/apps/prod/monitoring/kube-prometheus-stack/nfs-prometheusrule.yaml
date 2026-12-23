@@ -1,0 +1,32 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: nfs-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: nfs.rules
+      rules:
+        - alert: UnraidNFSUnavailable
+          expr: |-
+            max by (key) (
+              gatus_results_endpoint_success{namespace="monitoring",job="gatus",key="storage_unraid-nfs"}
+            ) == 0
+          for: 2m
+          labels:
+            severity: critical
+            namespace: nas
+          annotations:
+            summary: Unraid NFS is unreachable.
+            description: Gatus has failed to connect to the Unraid NFS port for 2 minutes. Check the NFS server and network connectivity.
+        - alert: UnraidNFSMonitoringMissing
+          expr: |-
+            absent(gatus_results_endpoint_success{namespace="monitoring",job="gatus",key="storage_unraid-nfs"})
+          for: 5m
+          labels:
+            severity: warning
+            namespace: nas
+          annotations:
+            summary: Unraid NFS monitoring has no data.
+            description: The Unraid NFS Gatus check has been missing for 5 minutes. Availability is unknown; check Gatus discovery and Prometheus scraping.
