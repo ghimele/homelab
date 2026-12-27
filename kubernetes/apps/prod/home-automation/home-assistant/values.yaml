@@ -7,6 +7,15 @@ metadata:
 spec:
   interval: 10m0s
   values:
+    controllers:
+      main:
+        containers:
+          main:
+            resources:
+              requests:
+                memory: 1536Mi
+              limits:
+                memory: 2Gi
     persistence:
       config:
         enabled: true
