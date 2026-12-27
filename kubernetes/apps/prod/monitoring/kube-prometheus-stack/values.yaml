@@ -366,6 +366,17 @@ spec:
             memory: 2Gi
           limits:
             memory: 2560Mi
+        # svp-khc21 has the most free memory; the scheduler only sees requests and would pick a fuller node.
+        affinity:
+          nodeAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                preference:
+                  matchExpressions:
+                    - key: kubernetes.io/hostname
+                      operator: In
+                      values:
+                        - svp-khc21
         enableRemoteWriteReceiver: true
         alertingEndpoints:
           - namespace: monitoring
