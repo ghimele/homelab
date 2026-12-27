@@ -360,13 +360,12 @@ spec:
               action: replace
 
     prometheus:
-      ## Resource limits & requests
-      resources:
-        requests:
-          memory: 500Mi
-        limits:
-          memory: 1.5Gi
       prometheusSpec:
+        resources:
+          requests:
+            memory: 2Gi
+          limits:
+            memory: 2560Mi
         enableRemoteWriteReceiver: true
         alertingEndpoints:
           - namespace: monitoring
