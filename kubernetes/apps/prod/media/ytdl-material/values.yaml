@@ -9,51 +9,31 @@ spec:
     persistence:
       appdata:
         enabled: true
-        type: persistentVolumeClaim
         existingClaim: ytdl-material-config
         globalMounts:
           - path: /app/appdata
 
       users:
         enabled: true
-        type: persistentVolumeClaim
         existingClaim: ytdl-material-config
-        subPath: users
         globalMounts:
           - path: /app/users
+            subPath: users
 
-      audio:
+      media:
         enabled: true
-        type: persistentVolumeClaim
         existingClaim: media
-        subPath: downloads/audio
         globalMounts:
-          - path: /app/audio
-
-      video:
-        enabled: true
-        type: persistentVolumeClaim
-        existingClaim: media
-        subPath: downloads/video
-        globalMounts:
-          - path: /app/video
-
-      subscriptions:
-        enabled: true
-        type: persistentVolumeClaim
-        existingClaim: media
-        subPath: downloads/subscription
-        globalMounts:
-          - path: /app/subscriptions
+          - path: /Media
 
     controllers:
       ytdl-material:
         containers:
           app:
             env:
-              ytdl_audio_folder_path: audio/
-              ytdl_video_folder_path: video/
-              ytdl_subscriptions_base_path: subscriptions/
+              ytdl_audio_folder_path: /Media/downloads/audio/
+              ytdl_video_folder_path: /Media/downloads/video/
+              ytdl_subscriptions_base_path: /Media/downloads/subscription/
 
     service:
       app:
