@@ -1,0 +1,67 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ytdl-material
+  namespace: media
+spec:
+  values:
+    persistence:
+      appdata:
+        enabled: true
+        type: persistentVolumeClaim
+        existingClaim: ytdl-material-config
+        globalMounts:
+          - path: /app/appdata
+
+      users:
+        enabled: true
+        type: persistentVolumeClaim
+        existingClaim: ytdl-material-config
+        subPath: users
+        globalMounts:
+          - path: /app/users
+
+      audio:
+        enabled: true
+        type: persistentVolumeClaim
+        existingClaim: media
+        subPath: downloads/audio
+        globalMounts:
+          - path: /app/audio
+
+      video:
+        enabled: true
+        type: persistentVolumeClaim
+        existingClaim: media
+        subPath: downloads/video
+        globalMounts:
+          - path: /app/video
+
+      subscriptions:
+        enabled: true
+        type: persistentVolumeClaim
+        existingClaim: media
+        subPath: downloads/subscription
+        globalMounts:
+          - path: /app/subscriptions
+
+    controllers:
+      ytdl-material:
+        containers:
+          app:
+            env:
+              ytdl_audio_folder_path: audio/
+              ytdl_video_folder_path: video/
+              ytdl_subscriptions_base_path: subscriptions/
+
+    service:
+      app:
+        annotations:
+          gatus.io/monitor: "true"
+          gatus.home-operations.com/endpoint: |
+            group: "media"
+            url: http://ytdl-material.media.svc.cluster.local:17442/
+            conditions:
+              - "[STATUS] == 200"
+              - "[RESPONSE_TIME] < 1000"

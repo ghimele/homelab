@@ -1,0 +1,11 @@
+---
+resources:
+  - pvc-ytdl-material-config.yaml
+  - ../../../base/media/ytdl-material
+  - certificate.yaml
+  - ingress-route.yaml
+
+patches:
+  - path: values.yaml
+    target:
+      kind: HelmRelease

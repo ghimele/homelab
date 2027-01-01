@@ -1,0 +1,26 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ytdl-material
+  namespace: media
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/href: "https://ytdl.${DOMAIN}"
+    gethomepage.dev/description: YouTube media downloader
+    gethomepage.dev/group: Media
+    gethomepage.dev/icon: youtubedl-material.png
+    gethomepage.dev/name: "YoutubeDL Material"
+spec:
+  entryPoints:
+    - websecure
+  tls:
+    secretName: ytdl.${DOMAIN}
+  routes:
+    - kind: Rule
+      match: Host(`ytdl.${DOMAIN}`)
+      services:
+        - name: ytdl-material
+          kind: Service
+          namespace: media
+          port: 17442
